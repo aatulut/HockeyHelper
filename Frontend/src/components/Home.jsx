@@ -11,7 +11,9 @@ function Home({
   profileMessage,
   game,
   standings,
-  opponentStandings
+  opponentStandings,
+  gameLoadError,
+  localGameLoadError
 }) {
   return (
     <div className="home">
@@ -57,7 +59,6 @@ function Home({
       {searchMessage && (
   <p className="error-message">{searchMessage}</p>
     )}
-
       <form
         className="search-row"
         onSubmit={(event) => {
@@ -78,9 +79,29 @@ function Home({
       </form>
       </div>
 
+    {localGameLoadError && (
+  <div className="error-message">
+    <p>{localGameLoadError}</p>
+
+    <button onClick={() => getLocalGame()}>
+      Try again
+    </button>
+  </div>
+)}
+
       {localGameMessage && (
   <p className="error-message">{localGameMessage}</p>
     )}
+
+    {gameLoadError && (
+  <div className="error-message">
+    <p>{gameLoadError}</p>
+
+    <button onClick={() => getGames()}>
+      Try again
+    </button>
+  </div>
+)}
     
       <p>{profileMessage}</p>
 

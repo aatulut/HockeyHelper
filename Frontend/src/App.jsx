@@ -28,7 +28,9 @@ function App() {
   const [upcomingGames, setUpcomingGames] = useState([]);
   const [selectedPrediction, setSelectedPrediction] = useState(null);
   const [confirmedPredictions, setConfirmedPredictions] = useState({});
-const [leaderboard, setLeaderboard] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([]);
+  const [gameLoadError, setGameLoadError] = useState("");
+  const [localGameLoadError, setLocalGameLoadError] = useState("");
 
   useEffect(() => {
     if (currentUser) {
@@ -125,6 +127,9 @@ const [leaderboard, setLeaderboard] = useState([]);
 }
 
 async function getLocalGame() {
+    try {
+    setLocalGameLoadError("");
+
   const response = await fetch(
     `http://localhost:3000/api/games/local?city=${city}`
   );
@@ -141,9 +146,19 @@ async function getLocalGame() {
   setGame(data);
   setStandings(null);
   setOpponentStandings(null);
+  } catch (error) {
+  console.error(error);
+
+  setLocalGameLoadError(
+    "Failed to load local game. Please try again."
+  );
+}
 }
 
   async function getGames(selectedTeam = team) {
+try{
+  setGameLoadError("");
+
   const [gameResponse, standingsResponse] = await Promise.all([
     fetch(`http://localhost:3000/api/games?team=${selectedTeam}`),
     fetch(`http://localhost:3000/api/standings?team=${selectedTeam}`)
@@ -176,6 +191,13 @@ async function getLocalGame() {
     setGame(gameData);
     setStandings(standingsData);
     setOpponentStandings(opponentData);
+  } catch (error){
+    console.error(error);
+
+    setGameLoadError(
+      "Failed to load next game. Please try again."
+    );
+  }
   }
 
 
@@ -362,6 +384,8 @@ if (!currentUser) {
     game={game}
     standings={standings}
     opponentStandings={opponentStandings}
+    gameLoadError={gameLoadError}
+    localGameLoadError={localGameLoadError}
   />
 )}
 
