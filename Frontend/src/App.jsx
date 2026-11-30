@@ -47,7 +47,7 @@ function App() {
 
   useEffect(() => {
   async function checkSession() {
-    const response = await fetch("http://localhost:3000/api/me", {
+    const response = await fetch("/api/me", {
       credentials: "include"
     });
 
@@ -66,7 +66,7 @@ function App() {
 }, []);
 
   async function login() {
-  const response = await fetch("http://localhost:3000/api/login", {
+  const response = await fetch("/api/login", {
     method: "POST",
     credentials: "include",
     headers: {
@@ -94,7 +94,7 @@ function App() {
 }
 
  async function saveProfile() {
-  const response = await fetch("http://localhost:3000/api/users", {
+  const response = await fetch("/api/users", {
     method: "POST",
     credentials: "include",
     headers: {
@@ -131,8 +131,8 @@ async function getLocalGame() {
     setLocalGameLoadError("");
 
   const response = await fetch(
-    `http://localhost:3000/api/games/local?city=${city}`
-  );
+  `/api/games/local?city=${city}`
+)
 
   const data = await response.json();
   if (data.message) {
@@ -160,8 +160,8 @@ try{
   setGameLoadError("");
 
   const [gameResponse, standingsResponse] = await Promise.all([
-    fetch(`http://localhost:3000/api/games?team=${selectedTeam}`),
-    fetch(`http://localhost:3000/api/standings?team=${selectedTeam}`)
+    fetch(`/api/games?team=${selectedTeam}`),
+    fetch(`/api/standings?team=${selectedTeam}`)
   ]);
 
   const [gameData, standingsData] = await Promise.all([
@@ -182,8 +182,8 @@ try{
     : gameData.homeTeam;
 
     const opponentResponse = await fetch(
-  `http://localhost:3000/api/standings?team=${opponentTeam}`
-);
+  `/api/standings?team=${opponentTeam}`
+)
 
     const opponentData = await opponentResponse.json();
 
@@ -202,7 +202,7 @@ try{
 
 
 async function logout() {
-  await fetch("http://localhost:3000/api/logout", {
+  await fetch("/api/logout", {
     method: "POST",
     credentials: "include"
   });
@@ -220,7 +220,7 @@ async function logout() {
 
 async function getUpcomingGames() {
   const response = await fetch(
-    "http://localhost:3000/api/games/upcoming",
+      "/api/games/upcoming",
     {
       credentials: "include"
     }
@@ -248,7 +248,7 @@ useEffect(() => {
 
 async function submitPrediction(game) {
   const response = await fetch(
-    "http://localhost:3000/api/predictions",
+      "/api/predictions",
     {
       method: "POST",
       credentials: "include",
@@ -285,7 +285,7 @@ setSelectedPrediction(null);
 
 async function getUserPredictions() {
   const response = await fetch(
-    "http://localhost:3000/api/predictions",
+    "/api/predictions",
     {
       credentials: "include"
     }
@@ -308,7 +308,7 @@ async function getUserPredictions() {
 
 async function getLeaderboard() {
   const response = await fetch(
-    "http://localhost:3000/api/leaderboard",
+    "/api/leaderboard",
     {
       credentials: "include"
     }
