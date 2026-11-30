@@ -542,3 +542,17 @@ body {
   font-size: 14px;
   text-align: center;
 }
+
+.error-message button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #991b1b;
+  color: white;
+  cursor: pointer;
+}
+
+.error-message button:hover {
+  opacity: 0.85;
+}
