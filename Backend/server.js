@@ -25,6 +25,7 @@ app.use(
 );
 app.use(express.json());
 
+app.set("trust proxy", 1);
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
@@ -34,7 +35,9 @@ app.use(
       mongoUrl: process.env.MONGODB_URI
     }),
     cookie: {
-      httpOnly: true
+      httpOnly: true,
+      secure: process.env.COOKIE_SECURE === "true",
+      sameSite: "lax"
     }
   })
 );
